@@ -1,0 +1,32 @@
+{
+ "tau": 0.3,
+ "target_recall": 0.99,
+ "tile_px": 512,
+ "chosen_on": "val",
+ "methods": {
+  "R5_effl0_13b": {
+   "score": "soft",
+   "t": 0.13,
+   "val_recall": 0.9929078014184397,
+   "val_saved": 0.18999999999999995
+  },
+  "R4_mnv3s_4b": {
+   "score": "hard",
+   "t": 0.045,
+   "val_recall": 0.9929078014184397,
+   "val_saved": 0.10499999999999998
+  },
+  "cloudscore_cs_v1": {
+   "score": "hard",
+   "t": 0.375,
+   "val_recall": 1.0,
+   "val_saved": 0.125
+  },
+  "unetmobv2_v2": {
+   "score": "hard",
+   "t": 0.165,
+   "val_recall": 0.9929078014184397,
+   "val_saved": 0.18999999999999995
+  }
+ }
+}
