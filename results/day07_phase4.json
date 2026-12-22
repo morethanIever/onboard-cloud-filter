@@ -1,0 +1,166 @@
+{
+ "created": "2026-12-22",
+ "git_commit": "ec8228e",
+ "tau": 0.3,
+ "target_recall": 0.99,
+ "tile_px": 512,
+ "n_test_tiles": 200,
+ "n_useful_test_tiles": 146,
+ "thresholds_from": "results/day06_thresholds.json (chosen on val)",
+ "results": [
+  {
+   "method": "R5_effl0_13b",
+   "score": "soft",
+   "t": 0.13,
+   "val_recall": 0.9929078014184397,
+   "test_recall": 0.9315068493150684,
+   "recall_95ci": "[0.887, 0.972]",
+   "useful_dropped": "10/146",
+   "val_saved": 0.18999999999999995,
+   "test_saved": 0.23,
+   "cloudy_caught": 0.6666666666666666,
+   "MB_sent": 1049.624576,
+   "MB_no_filter": 1363.1488
+  },
+  {
+   "method": "R4_mnv3s_4b",
+   "score": "hard",
+   "t": 0.045,
+   "val_recall": 0.9929078014184397,
+   "test_recall": 0.9931506849315068,
+   "recall_95ci": "[0.977, 1.000]",
+   "useful_dropped": "1/146",
+   "val_saved": 0.10499999999999998,
+   "test_saved": 0.135,
+   "cloudy_caught": 0.48148148148148145,
+   "MB_sent": 362.807296,
+   "MB_no_filter": 419.43039999999996
+  },
+  {
+   "method": "cloudscore_cs_v1",
+   "score": "hard",
+   "t": 0.375,
+   "val_recall": 1.0,
+   "test_recall": 0.952054794520548,
+   "recall_95ci": "[0.914, 0.986]",
+   "useful_dropped": "7/146",
+   "val_saved": 0.125,
+   "test_saved": 0.21,
+   "cloudy_caught": 0.6481481481481481,
+   "MB_sent": 1076.887552,
+   "MB_no_filter": 1363.1488
+  },
+  {
+   "method": "unetmobv2_v2",
+   "score": "hard",
+   "t": 0.165,
+   "val_recall": 0.9929078014184397,
+   "test_recall": 0.9863013698630136,
+   "recall_95ci": "[0.965, 1.000]",
+   "useful_dropped": "2/146",
+   "val_saved": 0.18999999999999995,
+   "test_saved": 0.19,
+   "cloudy_caught": 0.6666666666666666,
+   "MB_sent": 1104.150528,
+   "MB_no_filter": 1363.1488
+  }
+ ],
+ "scenarios": [
+  {
+   "scenario": "test as sampled",
+   "method": "R5_effl0_13b",
+   "recall": 0.9315068493150684,
+   "saved": 0.23
+  },
+  {
+   "scenario": "test as sampled",
+   "method": "R4_mnv3s_4b",
+   "recall": 0.9931506849315068,
+   "saved": 0.135
+  },
+  {
+   "scenario": "test as sampled",
+   "method": "cloudscore_cs_v1",
+   "recall": 0.952054794520548,
+   "saved": 0.21
+  },
+  {
+   "scenario": "test as sampled",
+   "method": "unetmobv2_v2",
+   "recall": 0.9863013698630136,
+   "saved": 0.19
+  },
+  {
+   "scenario": "CloudSEN12 HQ mix",
+   "method": "R5_effl0_13b",
+   "recall": 0.948190535106712,
+   "saved": 0.24196011624411262
+  },
+  {
+   "scenario": "CloudSEN12 HQ mix",
+   "method": "R4_mnv3s_4b",
+   "recall": 0.9948190535106712,
+   "saved": 0.15218959815612787
+  },
+  {
+   "scenario": "CloudSEN12 HQ mix",
+   "method": "cloudscore_cs_v1",
+   "recall": 0.9640885085518553,
+   "saved": 0.2251207535825233
+  },
+  {
+   "scenario": "CloudSEN12 HQ mix",
+   "method": "unetmobv2_v2",
+   "recall": 0.9896381070213424,
+   "saved": 0.21295520593245815
+  },
+  {
+   "scenario": "cloudy orbit",
+   "method": "R5_effl0_13b",
+   "recall": 0.9173553719008264,
+   "saved": 0.4
+  },
+  {
+   "scenario": "cloudy orbit",
+   "method": "R4_mnv3s_4b",
+   "recall": 0.9917355371900828,
+   "saved": 0.264
+  },
+  {
+   "scenario": "cloudy orbit",
+   "method": "cloudscore_cs_v1",
+   "recall": 0.9462809917355373,
+   "saved": 0.376
+  },
+  {
+   "scenario": "cloudy orbit",
+   "method": "unetmobv2_v2",
+   "recall": 0.9834710743801653,
+   "saved": 0.368
+  },
+  {
+   "scenario": "clear orbit",
+   "method": "R5_effl0_13b",
+   "recall": 0.9642004773269691,
+   "saved": 0.138
+  },
+  {
+   "scenario": "clear orbit",
+   "method": "R4_mnv3s_4b",
+   "recall": 0.9964200477326969,
+   "saved": 0.081
+  },
+  {
+   "scenario": "clear orbit",
+   "method": "cloudscore_cs_v1",
+   "recall": 0.9725536992840096,
+   "saved": 0.12800000000000003
+  },
+  {
+   "scenario": "clear orbit",
+   "method": "unetmobv2_v2",
+   "recall": 0.9928400954653936,
+   "saved": 0.11400000000000002
+  }
+ ]
+}
