@@ -4,3 +4,9 @@ data/
 *.engine
 wandb/
 __pycache__/
+*.logonboard-cloud-filter/
+onboard-cloud-filter/
+bench_pack/
+bench_pack.zip
+scenes/
+trt_cache/

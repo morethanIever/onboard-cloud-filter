@@ -2,6 +2,7 @@
 
 Usage (from the repo root):
     python src/benchmark_edge.py --model R4_mnv3s_4b_fp32 --threads 1
+    python src/benchmark_edge.py --model R4_mnv3s_4b_fp32 --provider trt-fp16     # Jetson GPU
 
 Reads bench_pack/tiles.npz, bench_pack/<run>.npz and bench_pack/<model>.onnx.
 Appends one JSON line to results/edge_bench.jsonl. Needs only numpy and onnxruntime.
@@ -18,7 +19,19 @@ p.add_argument("--runs", type=int, default=200)            # timed runs, model o
 p.add_argument("--full-runs", type=int, default=50)        # timed runs, raw tile -> decision
 p.add_argument("--pack", default="bench_pack")
 p.add_argument("--device", default=platform.node())        # a label for this machine
+p.add_argument("--provider", default="cpu", choices=["cpu", "cuda", "trt", "trt-fp16"])
 a = p.parse_args()
+
+# Where ONNX Runtime runs the model. "trt" = TensorRT (needs onnxruntime-gpu built with TensorRT, e.g. on a Jetson);
+# "trt-fp16" also lets TensorRT use FP16. Engines are cached, so only the first run of a model builds one (minutes).
+TRT = {"trt_engine_cache_enable": True, "trt_engine_cache_path": "trt_cache"}
+PROVIDERS = {
+    "cpu": ["CPUExecutionProvider"],
+    "cuda": ["CUDAExecutionProvider", "CPUExecutionProvider"],
+    "trt": [("TensorrtExecutionProvider", TRT), "CUDAExecutionProvider", "CPUExecutionProvider"],
+    "trt-fp16": [("TensorrtExecutionProvider", {**TRT, "trt_fp16_enable": True}),
+                 "CUDAExecutionProvider", "CPUExecutionProvider"],
+}
 
 
 def peak_mb():
@@ -39,7 +52,10 @@ mem_before = peak_mb()
 so = ort.SessionOptions()
 so.intra_op_num_threads = a.threads
 so.inter_op_num_threads = 1
-sess = ort.InferenceSession(f"{a.pack}/{a.model}.onnx", so, providers=["CPUExecutionProvider"])
+sess = ort.InferenceSession(f"{a.pack}/{a.model}.onnx", so, providers=PROVIDERS[a.provider])
+used = sess.get_providers()[0]                              # what ONNX Runtime actually picked
+if a.provider != "cpu" and used == "CPUExecutionProvider":
+    print("WARNING: asked for", a.provider, "but ONNX Runtime fell back to the CPU")
 name = sess.get_inputs()[0].name
 
 
@@ -84,6 +100,7 @@ for i in range(a.full_runs):
 out = {
     "device": a.device, "machine": platform.machine(), "processor": platform.processor() or platform.machine(),
     "cpu_count": os.cpu_count(), "onnxruntime": ort.__version__, "model": a.model, "threads": a.threads,
+    "provider": used.replace("ExecutionProvider", "") + ("-fp16" if a.provider == "trt-fp16" else ""),
     "file_MB": round(os.path.getsize(f"{a.pack}/{a.model}.onnx") / 1e6, 2),
     "model_median_ms": round(float(np.median(model_ms)), 1), "model_p95_ms": round(float(np.percentile(model_ms, 95)), 1),
     "full_median_ms": round(float(np.median(full_ms)), 1),
