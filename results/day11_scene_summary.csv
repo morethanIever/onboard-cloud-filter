@@ -1,0 +1,4 @@
+scene,model,tiles,kept,saved,MB_sent,MB_raw_13band,median_ms,p95_ms,agree_cs+
+alps_snow,R4_mnv3s_4b_fp32,80,80,0.0,168.0,546.0,43.3,44.1,80/80
+caspian,R4_mnv3s_4b_fp32,60,36,0.4,75.0,409.0,43.2,45.5,54/60
+home,R4_mnv3s_4b_fp32,100,51,0.49,107.0,682.0,43.5,44.4,64/100

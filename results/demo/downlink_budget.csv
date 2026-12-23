@@ -1,0 +1,5 @@
+strategy,tiles_sent,MB_used,useful_delivered,useful_share_of_sent,useful_left_on_board
+"no filter, 13 bands",73,497.5,43,0.59,82
+"no filter, 4 bands",238,499.1,123,0.52,2
+"filter, 13 bands",73,497.5,67,0.92,58
+"filter, 4 bands (R4 design)",167,350.2,125,0.75,0
